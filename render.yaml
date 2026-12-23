@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+services:
+  - type: web
+    name: surfacecheck-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: FRONTEND_ORIGINS
+        value: https://surfacecheck-ai.pages.dev
