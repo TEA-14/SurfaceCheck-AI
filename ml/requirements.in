@@ -1,0 +1,7 @@
+numpy
+opencv-python-headless
+matplotlib
+ipykernel
+scikit-image
+scikit-learn
+joblib

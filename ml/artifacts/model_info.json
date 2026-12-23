@@ -1,0 +1,26 @@
+{
+  "name": "Logistic Regression",
+  "version": "1.0.0",
+  "features": "HOG \u00b7 96 \u00d7 96 grayscale",
+  "feature_count": 4356,
+  "classes": [
+    "No crack",
+    "Crack"
+  ],
+  "training_samples": 2800,
+  "dataset": "Concrete Crack Images for Classification \u00b7 Mendeley Data v2",
+  "source": "https://doi.org/10.17632/5y9wdsg2zt.2",
+  "validation_f1": {
+    "1000": 0.9650582362728786,
+    "100": 0.961730449251248,
+    "10": 0.9533333333333334
+  },
+  "selected_alpha": 1000,
+  "threshold": 0.5,
+  "limitations": [
+    "Patch-level test. Original photograph groups are unknown.",
+    "Shadows, joints and surface texture can resemble cracks.",
+    "Thin cracks may disappear during resizing. Use square close-ups of concrete.",
+    "Scores are model estimates. No structural safety assessment or crack localization."
+  ]
+}

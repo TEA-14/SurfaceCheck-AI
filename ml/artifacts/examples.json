@@ -1,0 +1,22 @@
+[
+  {
+    "path": "raw/Positive/17369_1.jpg",
+    "outcome": "True positive",
+    "probability": 0.965764582157135
+  },
+  {
+    "path": "raw/Negative/16683.jpg",
+    "outcome": "True negative",
+    "probability": 0.036558423191308975
+  },
+  {
+    "path": "raw/Negative/18382.jpg",
+    "outcome": "False positive",
+    "probability": 0.6755674481391907
+  },
+  {
+    "path": "raw/Positive/17674_1.jpg",
+    "outcome": "False negative",
+    "probability": 0.3995622396469116
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "correlation_threshold": 0.96,
+  "groups": 3951,
+  "multi_image_groups": 49,
+  "counts": {
+    "test": {
+      "1": 300,
+      "0": 300
+    },
+    "train": {
+      "0": 1400,
+      "1": 1400
+    },
+    "validation": {
+      "1": 300,
+      "0": 300
+    }
+  }
+}
