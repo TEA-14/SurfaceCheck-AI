@@ -90,6 +90,10 @@ curl -F "file=@frontend/public/samples/0.jpg" http://127.0.0.1:8000/predict
 
 Use a still JPEG or PNG up to 5 MiB and 16 megapixels. The service processes the upload for this request and does not permanently store it. Inference timing excludes decoding and HTTP overhead. Local median and p95 were 3.021 ms and 3.062 ms over 600 single-image calls. Hosted request time can differ substantially.
 
+## Tests
+
+In the activated Python environment, run `python -m pytest backend/tests ml -q`. The API tests use the four bundled JPEGs. Only the partition audit requires the original dataset and local split manifest.
+
 ## Reproduce the experiment
 
 1. Install the Python dependencies above. Download [Mendeley Data v2](https://data.mendeley.com/datasets/5y9wdsg2zt/2). On Windows with WinRAR and Windows tar, save the full ZIP as `data/source.zip` and run `./ml/prepare.ps1`. The script verifies the inner RAR digest before extraction. Alternatively extract the Positive and Negative folders into `data/raw/` and run `python ml/src/explore.py` in the activated environment.
@@ -123,3 +127,4 @@ Build the root Dockerfile on Render with one free web instance, health path /hea
 ## Dataset attribution
 
 Çağlar Fırat Özgenel (2019), [Concrete Crack Images for Classification](https://doi.org/10.17632/5y9wdsg2zt.2), Mendeley Data, version 2. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four original JPEGs appear in frontend/public/samples, ordered as in [examples.json](ml/artifacts/examples.json). The notebook, screenshot and figures resize, arrange or label selected patches. The full dataset is excluded from Git.
+

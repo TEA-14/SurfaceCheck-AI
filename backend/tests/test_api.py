@@ -3,7 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 from backend.main import app
 from backend.inference import LIMIT
-from ml.src.explore import DATA
+SAMPLES = Path(__file__).resolve().parents[2] / "frontend/public/samples"
 
 
 @pytest.fixture(scope="module")
@@ -23,10 +23,10 @@ def test_metadata(api):
 
 @pytest.mark.parametrize(
     "path,expected",
-    [("Positive/17369_1.jpg", "Crack"), ("Negative/16683.jpg", "No crack")],
+    [("0.jpg", "Crack"), ("1.jpg", "No crack")],
 )
 def test_prediction(api, path, expected):
-    data = (DATA / "raw" / path).read_bytes()
+    data = (SAMPLES / path).read_bytes()
     r = api.post("/predict", files={"file": ("surface.jpg", data, "image/jpeg")})
     assert r.status_code == 200, r.text
     p = r.json()
@@ -57,3 +57,4 @@ def test_multiple(api):
         ).status_code
         == 422
     )
+
