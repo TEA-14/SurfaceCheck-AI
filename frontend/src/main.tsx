@@ -107,7 +107,9 @@ function Result({
             <h3>{busy ? "Analyzing image…" : "Ready for inspection"}</h3>
             <p>
               {busy
-                ? "Extracting edges and estimating probabilities."
+                ? info
+                  ? "Extracting edges and estimating probabilities."
+                  : "Starting the model. The first request after inactivity can take up to a minute."
                 : "Choose an image and select Analyze image."}
             </p>
           </div>
