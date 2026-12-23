@@ -1,5 +1,9 @@
 # SurfaceCheck AI
 
+**[Open the live demo](https://surfacecheck-ai.pages.dev/)** · [Interactive API docs](https://surfacecheck-ai.onrender.com/docs) · [Live evaluation metrics](https://surfacecheck-ai.onrender.com/metrics)
+
+Try **Model evaluation → False negative** to see an example where a real crack was missed. Allow time for the free Render instance to wake after inactivity.
+
 **Concrete crack classification with HOG features and logistic regression.** Upload a close-up or explore four examples, including a missed crack and a false alarm. The inspection workspace shows both class probabilities. The evaluation view puts each result in context.
 
 ![Inspection workspace showing a concrete patch and class probabilities](docs/inspection.png)
@@ -122,9 +126,10 @@ Shadows, texture and joints can look like cracks. Thin cracks can disappear duri
 
 ## Hosting configuration
 
-Build the root Dockerfile on Render with one free web instance, health path /health and FRONTEND_ORIGINS set to the exact Cloudflare origin. For Cloudflare Pages, build frontend with `npm ci && npm run build` and publish only frontend/dist. Set VITE_API_URL and VITE_GITHUB_URL at build time. The free backend can take time to wake after inactivity.
+The live UI runs on Cloudflare Pages with a FastAPI service on Render. Deployments are manual. Build the root Dockerfile on Render with one free web instance, health path /health and FRONTEND_ORIGINS set to the exact Cloudflare origin. For Cloudflare Pages, build frontend with `npm ci && npm run build` and publish only frontend/dist. Set VITE_API_URL and VITE_GITHUB_URL at build time. The free backend can take time to wake after inactivity.
 
 ## Dataset attribution
 
 Çağlar Fırat Özgenel (2019), [Concrete Crack Images for Classification](https://doi.org/10.17632/5y9wdsg2zt.2), Mendeley Data, version 2. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four original JPEGs appear in frontend/public/samples, ordered as in [examples.json](ml/artifacts/examples.json). The notebook, screenshot and figures resize, arrange or label selected patches. The full dataset is excluded from Git.
+
 

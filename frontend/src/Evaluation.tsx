@@ -1,3 +1,4 @@
+import { examplesByIndex } from "./samples";
 import { Info, Metrics, percent } from "./api";
 import { ChartNoAxesCombined, Grid2x2, BookOpen } from "lucide-react";
 export function Evaluation({
@@ -54,12 +55,7 @@ export function Evaluation({
               cracks. Select an example to inspect the prediction.
             </p>
             <div className="grid grid-cols-2 gap-2 mt-4">
-              {[
-                "True positive",
-                "True negative",
-                "False positive",
-                "False negative",
-              ].map((name, i) => (
+              {examplesByIndex.map(({ outcome: name }, i) => (
                 <button className="case" key={name} onClick={() => select(i)}>
                   <img src={"/samples/" + i + ".jpg"} />
                   {name}

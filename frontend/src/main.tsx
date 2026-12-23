@@ -1,3 +1,4 @@
+import { examplesByIndex } from "./samples";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -73,11 +74,14 @@ function Result({
                 <p
                   className={
                     "truth " +
-                    (positive !== (index % 2 === 0) ? "incorrect" : "")
+                    (positive !== examplesByIndex[index].hasCrack
+                      ? "incorrect"
+                      : "")
                   }
                 >
-                  Dataset label · {index % 2 === 0 ? "Crack" : "No crack"}{" "}
-                  {positive !== (index % 2 === 0)
+                  Dataset label ·{" "}
+                  {examplesByIndex[index].hasCrack ? "Crack" : "No crack"}{" "}
+                  {positive !== examplesByIndex[index].hasCrack
                     ? " · " + (positive ? "False positive" : "False negative")
                     : " · Correct prediction"}
                 </p>
